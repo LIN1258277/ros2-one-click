@@ -6,6 +6,14 @@
   "publisher": "LemonLin",
   "license": "MIT",
   "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LIN1258277/ros2-one-click.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LIN1258277/ros2-one-click/issues"
+  },
+  "homepage": "https://github.com/LIN1258277/ros2-one-click#readme",
   "engines": {
     "vscode": "^1.80.0"
   },

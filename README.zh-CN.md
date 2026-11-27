@@ -1,6 +1,6 @@
 # ROS2 One Click（中文说明）
 
-英文说明见 `README.md`（随扩展一起发布）。
+英文说明见 [README.md](README.md)（随扩展一起发布）。
 
 > 扩展的**界面文本是英文**（命令名、按钮、提示框、日志），这份文档是中文使用说明。两者对照着看即可。
 
@@ -40,7 +40,7 @@ bash tools/ros2-one-click/install.sh
 4. `Ctrl+Shift+P` 搜 `ROS2`，能搜到 10 条命令 → 说明扩展已经加载成功，只是图标被折叠了
 5. `Ctrl+Shift+U` 打开输出面板，下拉选 `ROS2 One Click`，里面会有「已激活 / 扫描到 21 个包」的日志
 
-### 升级后报 `No view is registered with id: ros2Helper.launches`
+### 升级后报 `No view is registered with id: ros2OneClick.launches`
 
 这是**新旧版本目录共存**导致的：VS Code 扫到了 0.2.0 的代码并激活了它，但 `extensions.json` 里还记着 0.1.0 的清单。于是代码要注册「启动文件」视图、清单里却没有这个视图，就报这个错。
 
@@ -68,6 +68,8 @@ ls -d ~/.vscode/extensions/*ros2*
 ✗ learning_topic         ament_python   失败 · 刚刚
 ◐ learning_service       ament_python   编译中…
 ```
+
+![软件包列表](media/screenshots/packages.png)
 
 ### 状态图标
 
@@ -124,6 +126,8 @@ ls -d ~/.vscode/extensions/*ros2*
 
 悬停能看到包名、格式、文件头注释，以及**这个 launch 声明了哪些启动参数**（解析 `DeclareLaunchArgument` 得到），不用翻代码就知道能传什么。
 
+![启动文件的右键菜单](media/screenshots/launch.png)
+
 运行中的 launch 图标变绿色实心圆，右侧标注「运行中」。每个 launch 都在**独立终端**里跑，互不干扰，可以同时开 gazebo 和 rviz；重复点同一个不会开第二个终端，而是切过去。
 
 ### 停止时发生了什么
@@ -136,7 +140,7 @@ ls -d ~/.vscode/extensions/*ros2*
 
 ### 两种启动方式
 
-配置项 `ros2Helper.launchMode` 决定用哪种：
+配置项 `ros2OneClick.launchMode` 决定用哪种：
 
 | 值 | 实际命令 | 适用场景 |
 | --- | --- | --- |
@@ -158,6 +162,8 @@ ls -d ~/.vscode/extensions/*ros2*
 ```
 
 已经预置了 4 条常用示例（键盘控制、话题列表、节点列表、TF 树），不需要的右键删掉即可。
+
+![常用命令与对应的 JSON 文件](media/screenshots/commands.png)
 
 | 操作 | 效果 |
 | --- | --- |
@@ -252,24 +258,24 @@ ls -d ~/.vscode/extensions/*ros2*
 
 ## 6. 配置项
 
-`Ctrl+,` 搜 `ros2Helper`：
+`Ctrl+,` 搜 `ros2OneClick`：
 
 | 配置 | 默认 | 说明 |
 | --- | --- | --- |
-| `ros2Helper.workspacePath` | 空（自动探测） | 工作空间根目录，即含 `install/`、`build/` 的那一层 |
-| `ros2Helper.extraBuildArgs` | 空 | 追加参数，如 `--symlink-install` |
-| `ros2Helper.rosSetupScript` | 空（自动探测） | 底层 ROS 的 setup.bash，可只填 `jazzy` |
-| `ros2Helper.autoSourceAfterBuild` | `true` | 编译成功后是否自动 source |
-| `ros2Helper.showStatusBar` | `true` | 是否显示状态栏按钮 |
-| `ros2Helper.clickToBuild` | `true` | 是否单击包名即编译（怕误触可关掉，改用行内 ▶） |
-| `ros2Helper.symlinkInstall` | `true` | colcon build 是否带 `--symlink-install`。开着的话 Python 包改完代码不用重编译，直接 `ros2 run` 就是新代码 |
-| `ros2Helper.launchMode` | `file` | launch 启动方式：`file` 用源码绝对路径（改完立刻生效），`package` 用 `ros2 launch <包名> <文件>`（需先编译） |
+| `ros2OneClick.workspacePath` | 空（自动探测） | 工作空间根目录，即含 `install/`、`build/` 的那一层 |
+| `ros2OneClick.extraBuildArgs` | 空 | 追加参数，如 `--symlink-install` |
+| `ros2OneClick.rosSetupScript` | 空（自动探测） | 底层 ROS 的 setup.bash，可只填 `jazzy` |
+| `ros2OneClick.autoSourceAfterBuild` | `true` | 编译成功后是否自动 source |
+| `ros2OneClick.showStatusBar` | `true` | 是否显示状态栏按钮 |
+| `ros2OneClick.clickToBuild` | `true` | 是否单击包名即编译（怕误触可关掉，改用行内 ▶） |
+| `ros2OneClick.symlinkInstall` | `true` | colcon build 是否带 `--symlink-install`。开着的话 Python 包改完代码不用重编译，直接 `ros2 run` 就是新代码 |
+| `ros2OneClick.launchMode` | `file` | launch 启动方式：`file` 用源码绝对路径（改完立刻生效），`package` 用 `ros2 launch <包名> <文件>`（需先编译） |
 
 建议在本工作空间的 `.vscode/settings.json` 里加：
 
 ```json
 {
-  "ros2Helper.extraBuildArgs": "--symlink-install"
+  "ros2OneClick.extraBuildArgs": "--symlink-install"
 }
 ```
 

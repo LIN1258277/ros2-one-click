@@ -2,7 +2,7 @@
 
 Build, launch and control ROS 2 packages from the VS Code sidebar. One click replaces the `colcon build --packages-select ...` and `source install/setup.bash` you type dozens of times a day.
 
-Chinese documentation: see `README.zh-CN.md`, shipped with the extension.
+Chinese documentation: see [README.zh-CN.md](README.zh-CN.md), also shipped with the extension.
 
 ---
 
@@ -29,6 +29,8 @@ Every package in the workspace, found by scanning `package.xml`. Click a package
 
 `--symlink-install` is on by default: for Python packages, editing a `.py` file takes effect immediately without rebuilding.
 
+![Build a package with one click](media/screenshots/packages.png)
+
 ### Launch view
 
 Every `*.launch.py`, `*.launch.xml` and `*.launch.yaml` in the workspace, listed with its package, format and declared launch arguments (parsed from `DeclareLaunchArgument`).
@@ -36,6 +38,8 @@ Every `*.launch.py`, `*.launch.xml` and `*.launch.yaml` in the workspace, listed
 - Click to start in its own terminal
 - Two start modes: by source path (default, edits take effect immediately) or by package name (`ros2 launch <pkg> <file>`, requires a build)
 - Stop sends SIGINT so `ros2 launch` runs its own shutdown and closes the nodes it started
+
+![Launch file actions](media/screenshots/launch.png)
 
 ### Saved commands view
 
@@ -45,6 +49,8 @@ Store the commands you keep retyping — keyboard teleop, `ros2 topic list`, wha
 - Add from the view title bar, or select a line in the editor and use "Add selection as saved command"
 - Commands are stored in `.vscode/ros2-commands.json`, a plain JSON file you can edit, back up or share
 - Terminate button sends Ctrl+C and keeps the terminal
+
+![Saved commands and their JSON file](media/screenshots/commands.png)
 
 ### Favorites
 
@@ -105,6 +111,8 @@ Two details worth knowing:
 ## Development
 
 ```bash
+# ROS2_TEST_WS points at a workspace that has packages and launch files
+export ROS2_TEST_WS=~/ros2_ws
 node test/run-test.js            # build flags, launch stop, Ctrl+C
 node test/run-test-favorites.js  # running indicator, favorites
 python3 build_vsix.py            # package a .vsix without npm or vsce

@@ -33,38 +33,25 @@
 3. **Scopes 选 Custom defined → 勾选 Marketplace → Manage**（只勾这一个就够）
 4. 复制生成的 token（只显示一次）
 
-### 4. 建个 Git 仓库并填 repository 字段（强烈建议）
+### 4. 建个 Git 仓库并填 repository 字段（已完成）
 
-市场页面会显示仓库链接，用户也习惯去看源码。没有仓库时 `vsce` 会警告，README 里的相对链接也无法解析。
+仓库已建：<https://github.com/LIN1258277/ros2-one-click>，`package.json` 里已补好三个字段，两份 README 里的中英文互链已经恢复成可点击的链接。
 
-建好仓库后，在 `package.json` 里补上：
+> GitHub 用户名（`LIN1258277`）和 publisher ID（`LemonLin`）不一样完全没问题，两个系统互不相干。publisher 决定扩展 ID，GitHub 只决定源码地址。
 
-```json
-"repository": {
-  "type": "git",
-  "url": "https://github.com/<你的用户名>/ros2-one-click.git"
-},
-"bugs": {
-  "url": "https://github.com/<你的用户名>/ros2-one-click/issues"
-},
-"homepage": "https://github.com/<用户名>/ros2-one-click#readme"
-```
+### 5. 截几张图（已完成）
 
-补完之后才能把 README 里的 `[中文说明](README.zh-CN.md)` 恢复成链接形式。
+三张图已放在 `media/screenshots/`：
 
-### 5. 截几张图（决定用户装不装的关键）
+| 文件 | 内容 | 用在 |
+| --- | --- | --- |
+| `packages.png` | 软件包列表 + 单击编译悬浮提示 | README 的 Packages view |
+| `launch.png` | 启动文件右键菜单 | README 的 Launch view |
+| `commands.png` | 常用命令列表 + `ros2-commands.json` | README 的 Saved commands view |
 
-市场上图比文字管用得多。建议截 3 张：
+**注意**：图是随仓库走的相对路径（`media/screenshots/xxx.png`）。`vsce publish` 会把它们改写成 `raw.githubusercontent.com/.../master/media/screenshots/xxx.png`，所以**图片必须先 push 到 GitHub，再发布**，否则市场页面上是裂图。
 
-1. 活动栏 ROS2 图标展开、软件包列表（带 ✓ 和「5 分钟前」）
-2. 启动文件列表（带「运行中」绿点）
-3. 常用命令列表
-
-放 `media/screenshot-1.png` 这样，然后在 `README.md` 的 Features 小节里插图：
-
-```markdown
-![Packages view](media/screenshot-1.png)
-```
+想换图的话，直接覆盖同名文件、保持尺寸一致（宽度 800~1500px 最好），然后重新 package。
 
 ---
 

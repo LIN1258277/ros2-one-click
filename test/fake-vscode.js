@@ -2,7 +2,10 @@
 const path = require('path');
 const { exec } = require('child_process');
 
-const WS = path.resolve(__dirname, '../../..');
+// 用 ROS2_TEST_WS 指定要测的 ROS 工作空间；不设则假设扩展放在 <ws>/tools/ros2-one-click
+const WS = process.env.ROS2_TEST_WS
+  ? path.resolve(process.env.ROS2_TEST_WS)
+  : path.resolve(__dirname, '../../..');
 const store = {};
 
 const state = {
