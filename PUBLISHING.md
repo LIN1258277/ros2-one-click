@@ -89,8 +89,7 @@ npx @vscode/vsce publish -p <PAT>
 # 打包并看清单，不上传
 npx @vscode/vsce package --no-dependencies
 
-# 装一下试试
-code --install-extension lin.ros2-one-click-1.0.0.vsix
+# 装一下试试（扩展面板「从 VSIX 安装」选 dist/ 里的文件）
 ```
 
 > 注意：本机的 `code` 命令行是坏的（任何参数都 core dump），所以本地试装要么用扩展面板「从 VSIX 安装」，要么用 `tools/ros2-one-click/install.sh`。
@@ -134,11 +133,12 @@ code --install-extension lin.ros2-one-click-1.0.0.vsix
 - [x] `README.md`（英文）、`README.zh-CN.md`（中文）
 - [x] `CHANGELOG.md`
 - [x] `.vscodeignore` 排除 test/dist/构建脚本
-- [x] `vsce package` 校验通过（11 个文件，90.7 KB）
-- [ ] **`publisher` 改成你注册的 ID**
-- [ ] **补 `repository` 字段**（建仓库后）
-- [ ] **补 3 张截图**（能显著提升安装量）
-- [ ] 用干净环境装一次验证（可选）
+- [x] `vsce package` 校验通过（15 个文件，1018 KB）
+- [x] `publisher` = `LemonLin`（**需确认已在 marketplace 注册同名 publisher**）
+- [x] 补 `repository` / `bugs` / `homepage` 字段
+- [x] 补 3 张截图（`media/screenshots/`，已插入两份 README）
+- [ ] **图片先 push 到 GitHub**（否则市场页面裂图）
+- [ ] `npx @vscode/vsce login LemonLin` + `publish`
 
 ## 六、常见报错
 
@@ -147,5 +147,5 @@ code --install-extension lin.ros2-one-click-1.0.0.vsix
 | `Publisher 'xxx' not found` | publisher 没注册，或 `package.json` 里的 ID 和注册的不一致 |
 | `ERROR The personal access token verification has failed` | PAT 的 scope 没勾 `Marketplace > Manage`，或已过期（默认 30 天） |
 | `ERROR Extension is not compatible with Code ^1.xx` | `engines.vscode` 高于当前市场支持的下限，一般不用管 |
-| `ERROR Couldn't detect the repository` | README 里有相对链接但没 `repository` 字段，要么补字段要么把链接换成纯文本（当前已是纯文本） |
+| `ERROR Couldn't detect the repository` | README 里有相对链接但没 `repository` 字段（已补，不会再报） |
 | `ERROR Icon must be 128x128` | 图标尺寸不对，用 `convert in.png -resize 256x256 out.png` 重做 |
