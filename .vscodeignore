@@ -1,0 +1,12 @@
+# 开发/构建相关，不随扩展发布
+.vscode/**
+test/**
+dist/**
+node_modules/**
+install.sh
+build_vsix.py
+PUBLISHING.md
+COLCON_IGNORE
+*.vsix
+
+# 保留：package.json、src/、media/、README.md、README.zh-CN.md、CHANGELOG.md、LICENSE

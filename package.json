@@ -1,0 +1,501 @@
+{
+  "name": "ros2-one-click",
+  "displayName": "ROS2 One Click",
+  "description": "Build, launch and run ROS 2 packages from the sidebar with one click, with automatic environment sourcing.",
+  "version": "1.0.0",
+  "publisher": "LemonLin",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "ros2",
+    "ros",
+    "colcon",
+    "ament",
+    "launch",
+    "robotics",
+    "gazebo",
+    "build",
+    "sidebar"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:ros2OneClick.packages"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ros2OneClick",
+          "title": "ROS2",
+          "icon": "media/ros2.svg"
+        }
+      ]
+    },
+    "views": {
+      "ros2OneClick": [
+        {
+          "id": "ros2OneClick.packages",
+          "name": "Packages",
+          "icon": "media/ros2.svg",
+          "contextualTitle": "ROS 2 Packages"
+        },
+        {
+          "id": "ros2OneClick.launches",
+          "name": "Launch Files",
+          "icon": "$(rocket)",
+          "contextualTitle": "ROS 2 Launch Files"
+        },
+        {
+          "id": "ros2OneClick.commands",
+          "name": "Saved Commands",
+          "icon": "$(terminal)",
+          "contextualTitle": "ROS 2 Saved Commands"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "ros2OneClick.packages",
+        "contents": "No ROS 2 packages found.\nOpen the workspace root that contains install/ and build/, or set ros2OneClick.workspacePath.\n[Rescan](command:ros2OneClick.refreshPackages)"
+      },
+      {
+        "view": "ros2OneClick.launches",
+        "contents": "No launch files found.\nAny `*.launch.py`, `*.launch.xml` or `*.launch.yaml` inside a package shows up here.\n[Rescan](command:ros2OneClick.refreshLaunches)"
+      },
+      {
+        "view": "ros2OneClick.commands",
+        "contents": "No saved commands yet.\nStore the commands you keep retyping and run them with one click.\n[Add a saved command](command:ros2OneClick.addCommand)\nYou can also select a line in the editor and use \"Add selection as saved command\"."
+      }
+    ],
+    "commands": [
+      {
+        "command": "ros2OneClick.buildPackage",
+        "title": "Pick packages to build",
+        "category": "ROS2",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "ros2OneClick.buildLast",
+        "title": "Rebuild the last packages",
+        "category": "ROS2",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "ros2OneClick.buildAll",
+        "title": "Build all packages",
+        "category": "ROS2",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "ros2OneClick.buildOne",
+        "title": "Build this package",
+        "category": "ROS2",
+        "icon": "$(play)"
+      },
+      {
+        "command": "ros2OneClick.buildUpTo",
+        "title": "Build with dependencies",
+        "category": "ROS2",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "ros2OneClick.revealPackage",
+        "title": "Reveal in Explorer",
+        "category": "ROS2",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "ros2OneClick.openRos2Terminal",
+        "title": "Open a sourced ROS 2 terminal",
+        "category": "ROS2",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "ros2OneClick.sourceHere",
+        "title": "Source the latest environment in the active terminal",
+        "category": "ROS2",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "ros2OneClick.refreshPackages",
+        "title": "Refresh packages",
+        "category": "ROS2",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "ros2OneClick.showLog",
+        "title": "Show log",
+        "category": "ROS2",
+        "icon": "$(output)"
+      },
+      {
+        "command": "ros2OneClick.launchFile",
+        "title": "Start this launch file",
+        "category": "ROS2",
+        "icon": "$(play)"
+      },
+      {
+        "command": "ros2OneClick.launchWithArgs",
+        "title": "Start with arguments…",
+        "category": "ROS2",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "ros2OneClick.stopLaunch",
+        "title": "Stop launch",
+        "category": "ROS2",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "ros2OneClick.terminateLaunch",
+        "title": "Send Ctrl+C (stop nodes, keep terminal)",
+        "category": "ROS2",
+        "icon": "$(debug-pause)"
+      },
+      {
+        "command": "ros2OneClick.closeLaunchTerminal",
+        "title": "Force close launch terminal",
+        "category": "ROS2",
+        "icon": "$(close)"
+      },
+      {
+        "command": "ros2OneClick.terminateCommand",
+        "title": "Terminate command (send Ctrl+C)",
+        "category": "ROS2",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "ros2OneClick.toggleSymlink",
+        "title": "Toggle --symlink-install",
+        "category": "ROS2",
+        "icon": "$(link)"
+      },
+      {
+        "command": "ros2OneClick.toggleFavorite",
+        "title": "Favorite / unfavorite (pin to top)",
+        "category": "ROS2",
+        "icon": "$(star-full)"
+      },
+      {
+        "command": "ros2OneClick.refreshLaunches",
+        "title": "Refresh launch files",
+        "category": "ROS2",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "ros2OneClick.revealLaunch",
+        "title": "Reveal launch file in Explorer",
+        "category": "ROS2",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "ros2OneClick.runCommand",
+        "title": "Run saved command",
+        "category": "ROS2",
+        "icon": "$(play)"
+      },
+      {
+        "command": "ros2OneClick.addCommand",
+        "title": "Add saved command…",
+        "category": "ROS2",
+        "icon": "$(add)"
+      },
+      {
+        "command": "ros2OneClick.addCommandFromSelection",
+        "title": "Add selection as saved command",
+        "category": "ROS2",
+        "icon": "$(add)"
+      },
+      {
+        "command": "ros2OneClick.editCommand",
+        "title": "Edit saved command…",
+        "category": "ROS2",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "ros2OneClick.deleteCommand",
+        "title": "Delete saved command",
+        "category": "ROS2",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "ros2OneClick.stopCommand",
+        "title": "Close command terminal",
+        "category": "ROS2",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "ros2OneClick.copyCommand",
+        "title": "Copy command text",
+        "category": "ROS2",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "ros2OneClick.refreshCommands",
+        "title": "Refresh saved commands",
+        "category": "ROS2",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "ros2OneClick.openCommandsFile",
+        "title": "Open ros2-commands.json",
+        "category": "ROS2",
+        "icon": "$(go-to-file)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "ros2OneClick.buildLast",
+        "key": "ctrl+alt+b",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "ros2OneClick.buildPackage",
+        "key": "ctrl+alt+shift+b"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "ros2OneClick.buildAll",
+          "when": "view == ros2OneClick.packages",
+          "group": "navigation@1"
+        },
+        {
+          "command": "ros2OneClick.refreshPackages",
+          "when": "view == ros2OneClick.packages",
+          "group": "navigation@2"
+        },
+        {
+          "command": "ros2OneClick.toggleSymlink",
+          "when": "view == ros2OneClick.packages",
+          "group": "navigation@3"
+        },
+        {
+          "command": "ros2OneClick.refreshLaunches",
+          "when": "view == ros2OneClick.launches",
+          "group": "navigation@1"
+        },
+        {
+          "command": "ros2OneClick.addCommand",
+          "when": "view == ros2OneClick.commands",
+          "group": "navigation@1"
+        },
+        {
+          "command": "ros2OneClick.openCommandsFile",
+          "when": "view == ros2OneClick.commands",
+          "group": "navigation@2"
+        },
+        {
+          "command": "ros2OneClick.refreshCommands",
+          "when": "view == ros2OneClick.commands",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "ros2OneClick.buildOne",
+          "when": "view == ros2OneClick.packages && viewItem == ros2Package",
+          "group": "inline@1"
+        },
+        {
+          "command": "ros2OneClick.buildUpTo",
+          "when": "view == ros2OneClick.packages && viewItem == ros2Package",
+          "group": "inline@2"
+        },
+        {
+          "command": "ros2OneClick.buildOne",
+          "when": "view == ros2OneClick.packages && viewItem == ros2Package",
+          "group": "1_build@1"
+        },
+        {
+          "command": "ros2OneClick.buildUpTo",
+          "when": "view == ros2OneClick.packages && viewItem == ros2Package",
+          "group": "1_build@2"
+        },
+        {
+          "command": "ros2OneClick.revealPackage",
+          "when": "view == ros2OneClick.packages && viewItem == ros2Package",
+          "group": "2_nav@1"
+        },
+        {
+          "command": "ros2OneClick.toggleFavorite",
+          "when": "view == ros2OneClick.packages && viewItem == ros2Package",
+          "group": "4_fav@1"
+        },
+        {
+          "command": "ros2OneClick.launchFile",
+          "when": "view == ros2OneClick.launches && viewItem =~ /^ros2Launch/",
+          "group": "inline@1"
+        },
+        {
+          "command": "ros2OneClick.stopLaunch",
+          "when": "view == ros2OneClick.launches && viewItem == ros2LaunchRunning",
+          "group": "inline@2"
+        },
+        {
+          "command": "ros2OneClick.launchFile",
+          "when": "view == ros2OneClick.launches && viewItem =~ /^ros2Launch/",
+          "group": "1_launch@1"
+        },
+        {
+          "command": "ros2OneClick.launchWithArgs",
+          "when": "view == ros2OneClick.launches && viewItem =~ /^ros2Launch/",
+          "group": "1_launch@2"
+        },
+        {
+          "command": "ros2OneClick.stopLaunch",
+          "when": "view == ros2OneClick.launches && viewItem == ros2LaunchRunning",
+          "group": "1_launch@3"
+        },
+        {
+          "command": "ros2OneClick.revealLaunch",
+          "when": "view == ros2OneClick.launches && viewItem =~ /^ros2Launch/",
+          "group": "2_nav@1"
+        },
+        {
+          "command": "ros2OneClick.terminateLaunch",
+          "when": "view == ros2OneClick.launches && viewItem == ros2LaunchRunning",
+          "group": "1_launch@4"
+        },
+        {
+          "command": "ros2OneClick.closeLaunchTerminal",
+          "when": "view == ros2OneClick.launches && viewItem =~ /^ros2Launch(Running|Stopping)$/",
+          "group": "3_close@1"
+        },
+        {
+          "command": "ros2OneClick.toggleFavorite",
+          "when": "view == ros2OneClick.launches && viewItem =~ /^ros2Launch/",
+          "group": "4_fav@1"
+        },
+        {
+          "command": "ros2OneClick.runCommand",
+          "when": "view == ros2OneClick.commands && viewItem =~ /^ros2Command/",
+          "group": "inline@1"
+        },
+        {
+          "command": "ros2OneClick.terminateCommand",
+          "when": "view == ros2OneClick.commands && viewItem == ros2CommandRunning",
+          "group": "inline@2"
+        },
+        {
+          "command": "ros2OneClick.runCommand",
+          "when": "view == ros2OneClick.commands && viewItem =~ /^ros2Command/",
+          "group": "1_run@1"
+        },
+        {
+          "command": "ros2OneClick.terminateCommand",
+          "when": "view == ros2OneClick.commands && viewItem == ros2CommandRunning",
+          "group": "1_run@2"
+        },
+        {
+          "command": "ros2OneClick.stopCommand",
+          "when": "view == ros2OneClick.commands && viewItem =~ /^ros2Command/",
+          "group": "1_run@3"
+        },
+        {
+          "command": "ros2OneClick.copyCommand",
+          "when": "view == ros2OneClick.commands && viewItem =~ /^ros2Command/",
+          "group": "2_edit@1"
+        },
+        {
+          "command": "ros2OneClick.editCommand",
+          "when": "view == ros2OneClick.commands && viewItem =~ /^ros2Command/",
+          "group": "2_edit@2"
+        },
+        {
+          "command": "ros2OneClick.deleteCommand",
+          "when": "view == ros2OneClick.commands && viewItem =~ /^ros2Command/",
+          "group": "3_delete@1"
+        },
+        {
+          "command": "ros2OneClick.toggleFavorite",
+          "when": "view == ros2OneClick.commands && viewItem =~ /^ros2Command/",
+          "group": "4_fav@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "ros2OneClick.buildOne",
+          "when": "false"
+        },
+        {
+          "command": "ros2OneClick.buildUpTo",
+          "when": "false"
+        },
+        {
+          "command": "ros2OneClick.revealPackage",
+          "when": "false"
+        },
+        {
+          "command": "ros2OneClick.revealLaunch",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ROS2 One Click",
+      "properties": {
+        "ros2OneClick.workspacePath": {
+          "type": "string",
+          "default": "",
+          "description": "ROS 2 workspace root, the directory that contains install/ and build/. Leave empty to auto-detect."
+        },
+        "ros2OneClick.extraBuildArgs": {
+          "type": "string",
+          "default": "",
+          "description": "Extra arguments appended to colcon build, e.g. --cmake-args -DCMAKE_BUILD_TYPE=Release"
+        },
+        "ros2OneClick.rosSetupScript": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the ROS setup.bash, e.g. /opt/ros/jazzy/setup.bash. Leave empty to auto-detect the distribution under /opt/ros."
+        },
+        "ros2OneClick.autoSourceAfterBuild": {
+          "type": "boolean",
+          "default": true,
+          "description": "Source install/setup.bash in the ROS shell after a successful build."
+        },
+        "ros2OneClick.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the ROS 2 build entry in the status bar."
+        },
+        "ros2OneClick.clickToBuild": {
+          "type": "boolean",
+          "default": true,
+          "description": "Single click on a package starts a build. Turn off to require the inline play button."
+        },
+        "ros2OneClick.symlinkInstall": {
+          "type": "boolean",
+          "default": true,
+          "description": "Add --symlink-install to colcon build. Python packages then pick up edits without rebuilding. Toggle it from the packages view title bar."
+        },
+        "ros2OneClick.launchMode": {
+          "type": "string",
+          "enum": [
+            "file",
+            "package"
+          ],
+          "enumDescriptions": [
+            "Launch the source file by absolute path: ros2 launch /abs/path/xxx.launch.py. Edits apply immediately, no rebuild needed.",
+            "Launch by package name: ros2 launch <pkg> <file>. Uses the copy under install/, so the package must be built first."
+          ],
+          "default": "file",
+          "description": "How launch files are started."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "node --check src/extension.js && node --check src/ros2.js"
+  }
+}
